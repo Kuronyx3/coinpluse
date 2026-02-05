@@ -27,28 +27,38 @@ export default function MarketStats() {
 
   const stats = [
     {
-      label: '총 거래대금 (24h)',
+      label: '24h 총 거래대금',
       value: formatVolume(totalVolume),
       sub: 'KRW',
-      color: 'var(--color-accent)',
+      color: '#f0b90b',
+      bgGradient: 'from-[#f0b90b10] to-transparent',
+      icon: '📊',
     },
     {
       label: '최고 상승',
-      value: topGainer ? `${COIN_MAP.get(topGainer.coinId)?.symbol || ''} +${topGainer.changePercent24h.toFixed(2)}%` : '-',
-      sub: topGainer ? formatKrw(topGainer.price) + '원' : '',
-      color: 'var(--color-up)',
+      value: topGainer ? `${COIN_MAP.get(topGainer.coinId)?.symbol || ''}` : '-',
+      sub: topGainer ? `+${topGainer.changePercent24h.toFixed(2)}%` : '',
+      subColor: 'var(--color-up)',
+      color: '#0ecb81',
+      bgGradient: 'from-[#0ecb8110] to-transparent',
+      icon: '🚀',
     },
     {
       label: '최고 하락',
-      value: topLoser ? `${COIN_MAP.get(topLoser.coinId)?.symbol || ''} ${topLoser.changePercent24h.toFixed(2)}%` : '-',
-      sub: topLoser ? formatKrw(topLoser.price) + '원' : '',
-      color: 'var(--color-down)',
+      value: topLoser ? `${COIN_MAP.get(topLoser.coinId)?.symbol || ''}` : '-',
+      sub: topLoser ? `${topLoser.changePercent24h.toFixed(2)}%` : '',
+      subColor: 'var(--color-down)',
+      color: '#f6465d',
+      bgGradient: 'from-[#f6465d10] to-transparent',
+      icon: '📉',
     },
     {
-      label: '최고 거래량',
+      label: '거래량 1위',
       value: topVolume ? COIN_MAP.get(topVolume.coinId)?.symbol || '' : '-',
-      sub: topVolume ? formatVolume(topVolume.volumeKrw24h) : '',
-      color: 'var(--color-accent)',
+      sub: topVolume ? formatVolume(topVolume.volumeKrw24h) + '원' : '',
+      color: '#627eea',
+      bgGradient: 'from-[#627eea10] to-transparent',
+      icon: '🏆',
     },
   ];
 
@@ -57,13 +67,28 @@ export default function MarketStats() {
       {stats.map((stat, i) => (
         <div
           key={i}
-          className="bg-[var(--color-surface)] rounded-xl border border-[var(--color-border)] p-4"
+          className={`relative overflow-hidden bg-gradient-to-br ${stat.bgGradient} bg-[var(--color-surface)] rounded-2xl border border-[var(--color-border)] p-5 transition-all hover:border-[${stat.color}40] hover:shadow-lg group`}
         >
-          <div className="text-xs text-[var(--color-muted)] mb-2">{stat.label}</div>
-          <div className="text-lg font-bold font-mono" style={{ color: stat.color }}>
-            {stat.value}
+          {/* 배경 글로우 */}
+          <div
+            className="absolute -top-8 -right-8 w-24 h-24 rounded-full blur-2xl opacity-20 group-hover:opacity-40 transition-opacity"
+            style={{ backgroundColor: stat.color }}
+          />
+          <div className="relative">
+            <div className="flex items-center gap-2 mb-3">
+              <span className="text-lg">{stat.icon}</span>
+              <span className="text-xs text-[var(--color-muted)] font-medium">{stat.label}</span>
+            </div>
+            <div className="text-xl font-bold font-mono" style={{ color: stat.color }}>
+              {stat.value}
+            </div>
+            <div
+              className="text-sm font-mono mt-1 font-medium"
+              style={{ color: (stat as { subColor?: string }).subColor || 'var(--color-muted)' }}
+            >
+              {stat.sub}
+            </div>
           </div>
-          <div className="text-xs text-[var(--color-muted)] mt-1">{stat.sub}</div>
         </div>
       ))}
     </div>
