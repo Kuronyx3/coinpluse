@@ -1,0 +1,86 @@
+import { Coin } from '@/types';
+
+export const COINS: Coin[] = [
+  {
+    id: 'btc',
+    symbol: 'BTC',
+    name: 'Bitcoin',
+    nameKo: '비트코인',
+    icon: '₿',
+    color: '#F7931A',
+  },
+  {
+    id: 'eth',
+    symbol: 'ETH',
+    name: 'Ethereum',
+    nameKo: '이더리움',
+    icon: 'Ξ',
+    color: '#627EEA',
+  },
+  {
+    id: 'xrp',
+    symbol: 'XRP',
+    name: 'Ripple',
+    nameKo: '리플',
+    icon: '✕',
+    color: '#00AAE4',
+  },
+  {
+    id: 'sol',
+    symbol: 'SOL',
+    name: 'Solana',
+    nameKo: '솔라나',
+    icon: '◎',
+    color: '#9945FF',
+  },
+  {
+    id: 'ada',
+    symbol: 'ADA',
+    name: 'Cardano',
+    nameKo: '에이다',
+    icon: '₳',
+    color: '#0033AD',
+  },
+  {
+    id: 'doge',
+    symbol: 'DOGE',
+    name: 'Dogecoin',
+    nameKo: '도지코인',
+    icon: 'Ð',
+    color: '#C2A633',
+  },
+  {
+    id: 'dot',
+    symbol: 'DOT',
+    name: 'Polkadot',
+    nameKo: '폴카닷',
+    icon: '●',
+    color: '#E6007A',
+  },
+  {
+    id: 'avax',
+    symbol: 'AVAX',
+    name: 'Avalanche',
+    nameKo: '아발란체',
+    icon: '▲',
+    color: '#E84142',
+  },
+  {
+    id: 'matic',
+    symbol: 'MATIC',
+    name: 'Polygon',
+    nameKo: '폴리곤',
+    icon: '⬡',
+    color: '#8247E5',
+  },
+  {
+    id: 'link',
+    symbol: 'LINK',
+    name: 'Chainlink',
+    nameKo: '체인링크',
+    icon: '⬡',
+    color: '#2A5ADA',
+  },
+];
+
+export const COIN_MAP = new Map(COINS.map((c) => [c.id, c]));

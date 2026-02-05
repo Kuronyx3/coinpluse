@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #0b0e11;
+  --color-foreground: #eaecef;
+  --color-surface: #1e2329;
+  --color-surface-hover: #2b3139;
+  --color-border: #2b3139;
+  --color-accent: #f0b90b;
+  --color-accent-hover: #d4a40a;
+  --color-up: #0ecb81;
+  --color-up-bg: rgba(14, 203, 129, 0.1);
+  --color-down: #f6465d;
+  --color-down-bg: rgba(246, 70, 93, 0.1);
+  --color-muted: #848e9c;
+  --color-card: #181a20;
+  --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-surface-hover) transparent;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-hover);
+  border-radius: 3px;
+}
+
+/* 거래소 테이블 스타일 */
+.ticker-up {
+  color: var(--color-up);
+}
+.ticker-down {
+  color: var(--color-down);
+}
+.ticker-flash-up {
+  animation: flashUp 0.5s ease-out;
+}
+.ticker-flash-down {
+  animation: flashDown 0.5s ease-out;
+}
+
+@keyframes flashUp {
+  0% { background-color: rgba(14, 203, 129, 0.3); }
+  100% { background-color: transparent; }
+}
+@keyframes flashDown {
+  0% { background-color: rgba(246, 70, 93, 0.3); }
+  100% { background-color: transparent; }
+}
+
+/* 호가창 배경 */
+.orderbook-ask-bg {
+  background: linear-gradient(to left, rgba(246, 70, 93, 0.15), transparent);
+}
+.orderbook-bid-bg {
+  background: linear-gradient(to left, rgba(14, 203, 129, 0.15), transparent);
+}
+
+/* 버튼 스타일 */
+.btn-buy {
+  background: var(--color-up);
+  color: #fff;
+  transition: opacity 0.2s;
+}
+.btn-buy:hover {
+  opacity: 0.85;
+}
+.btn-sell {
+  background: var(--color-down);
+  color: #fff;
+  transition: opacity 0.2s;
+}
+.btn-sell:hover {
+  opacity: 0.85;
+}
+
+/* 입력 필드 */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
